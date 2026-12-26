@@ -1,0 +1,10 @@
+timestamp,scene,organism_id,dimension,repeat,paused_frame,mode_A,mode_B,A_x_m,A_y_m,A_z_m,B_x_m,B_y_m,B_z_m,estimated_m,notes
+2026-12-11T07:30:20,25-29,Yellow gorgonian 13,height,1,0,original,static,0.342306,-0.352178,7.371094,0.333433,-1.367117,7.571518,1.034577,
+2026-12-11T07:31:07,25-29,Yellow gorgonian 13,length,1,0,static,static,-0.188668,-0.908114,7.767340,0.919251,-0.792607,7.505563,1.144270,
+2026-12-11T07:31:37,25-29,Yellow gorgonian 13,width,1,0,original,static,0.300823,-1.286119,7.425781,0.321756,-1.377239,7.623014,0.218270,
+2026-12-11T07:33:45,25-29,Yellow gorgonian 14,width,1,0,original,original,-1.780644,-0.877833,9.585938,-2.688982,-1.547943,9.968750,1.191919,
+2026-12-11T07:34:58,25-29,Yellow gorgonian 14,length,1,0,static,static,-2.357215,-2.127348,9.591917,-2.185500,-2.158024,9.717894,0.215167,
+2026-12-11T07:35:20,25-29,Yellow gorgonian 14,height,1,0,original,static,-1.829985,-0.893262,9.546875,-2.330571,-2.123939,9.639683,1.331828,
+2026-12-11T07:36:24,25-29,Yellow gorgonian 13,distance,1,0,static,static,0.305365,-0.812338,7.471861,-2.279146,-1.965015,9.562904,3.518640,distance between yellow gorgonian 13 and 14
+2026-12-11T07:37:12,25-29,Yellow gorgonian 13,distance,2,0,original,static,0.103044,-0.719237,7.449219,-1.128504,-0.190717,6.908291,1.445216,basket star
+2026-12-11T07:37:27,25-29,Yellow gorgonian 14,distance,1,0,static,static,-1.220954,-0.177984,6.941020,-2.229071,-1.430085,9.692037,3.186244,basket star

@@ -1,0 +1,8 @@
+timestamp,scene,organism_id,dimension,repeat,paused_frame,mode_A,mode_B,A_x_m,A_y_m,A_z_m,B_x_m,B_y_m,B_z_m,estimated_m,notes
+2026-12-11T06:23:51,4-9,Yellow gorgonian 4,height,1,0,static,static,-0.574488,1.855795,6.475972,0.045887,0.209276,5.258130,2.139866,
+2026-12-11T06:24:54,4-9,Yellow gorgonian 4,length,1,0,static,original,-1.560841,0.943611,5.443363,0.558052,0.810845,5.921875,2.176307,
+2026-12-11T06:27:07,4-9,Yellow gorgonian 4,width,1,0,static,static,0.164298,0.522609,5.275968,-0.344863,0.093929,6.455261,1.354158,
+2026-12-11T06:28:32,4-9,Yellow gorgonian 5,width,1,0,static,original,2.312616,0.115851,8.860164,2.386340,0.107528,8.414062,0.452230,
+2026-12-11T06:29:30,4-9,Yellow gorgonian 5,height,1,0,static,original,2.161442,-1.235057,8.976885,2.462985,0.250399,8.312499,1.654967,
+2026-12-11T06:30:47,4-9,Yellow gorgonian 5,length,1,0,static,static,2.098231,-0.401425,8.806270,2.687439,-0.456759,8.704850,0.600428,
+2026-12-11T06:31:24,4-9,Yellow gorgonian 5,distance,1,0,static,static,2.310229,-0.330794,8.496548,-0.048332,1.158090,5.755887,3.910347,distance between gorgonian 4 & 5

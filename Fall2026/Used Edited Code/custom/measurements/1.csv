@@ -1,0 +1,9 @@
+timestamp,scene,organism_id,dimension,repeat,paused_frame,mode_A,mode_B,A_x_m,A_y_m,A_z_m,B_x_m,B_y_m,B_z_m,estimated_m,notes
+2026-12-11T05:49:21,1,Yellow gorgonian 0,height,1,0,original,static,0.072771,-0.366549,7.601563,-0.197622,-1.948189,7.881859,1.628884,
+2026-12-11T05:51:25,1,Yellow gorgonian 0,length,1,0,static,static,0.105232,-0.826744,7.837024,-0.653522,-0.717181,7.356525,0.904759,
+2026-12-11T05:52:42,1,Yellow gorgonian 0,width,1,0,static,original,-0.519551,-0.544083,7.401509,-0.508423,-0.465626,7.242188,0.177940,
+2026-12-11T05:55:11,1,Yellow gorgonian 0,distance,1,0,static,original,-0.204973,-0.809735,7.270367,-0.944149,-0.352275,8.218750,1.286499,distance from yellow gorgonian 0 to pink urchin
+2026-12-11T05:56:40,1,Yellow gorgonian 1,height,1,0,static,original,2.502122,-2.217527,9.933457,2.545104,-3.012129,9.726563,0.822220,
+2026-12-11T05:57:17,1,Yellow gorgonian 1,length,1,0,static,static,2.253548,-2.546101,9.999949,2.836483,-2.506709,9.849912,0.603222,
+2026-12-11T05:58:38,1,Yellow gorgonian 1,width,1,0,static,original,2.173522,-2.648175,9.899709,2.234726,-2.584802,9.726563,0.194272,
+2026-12-11T06:00:37,1,Yellow gorgonian 1,distance,1,0,original,static,2.427917,-2.580633,9.671875,-0.293032,-0.833148,7.338099,3.987955,Distance from yellow gorgonian 0 to yellow gorgonian 1
