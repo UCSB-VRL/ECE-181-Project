@@ -1,0 +1,5 @@
+timestamp,scene,organism_id,dimension,repeat,paused_frame,mode_A,mode_B,A_x_m,A_y_m,A_z_m,B_x_m,B_y_m,B_z_m,estimated_m,notes
+2026-12-11T06:11:00,3,Yellow gorgonian 3,width,1,0,static,static,-0.791510,0.100829,8.454697,-0.734453,0.178176,8.314188,0.170238,
+2026-12-11T06:12:24,3,Yellow gorgonian 3,height,1,0,static,static,-0.459937,-0.496168,8.366739,-0.041126,0.608528,9.057465,1.368524,
+2026-12-11T06:15:35,3,Yellow gorgonian 3,length,1,0,static,static,-0.785875,0.188036,8.315611,-0.095411,-0.030465,8.930820,0.950245,Fixed
+2026-12-11T06:17:26,3,Yellow gorgonian 3,distance,1,0,static,static,-0.375137,-1.078026,11.476728,-0.323669,0.033153,8.562966,3.118875,Distance fromyellow gorgonian to basket star

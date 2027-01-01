@@ -1,0 +1,4 @@
+timestamp,scene,organism_id,dimension,repeat,paused_frame,mode_A,mode_B,A_x_m,A_y_m,A_z_m,B_x_m,B_y_m,B_z_m,estimated_m,notes
+2026-12-11T06:05:21,2,Yellow gorgonian 2,height,1,0,static,static,1.373299,-0.177481,7.952487,1.290753,-0.743066,7.588236,0.677775,
+2026-12-11T06:07:00,2,Yellow gorgonian 2,length,1,0,original,static,1.649587,-0.486000,7.691406,1.030185,-0.470299,7.743100,0.621753,
+2026-12-11T06:08:02,2,Yellow gorgonian 2,width,1,0,original,static,1.090883,-0.332785,7.593750,1.120461,-0.416972,7.884954,0.304568,

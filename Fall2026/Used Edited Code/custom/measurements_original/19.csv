@@ -1,0 +1,10 @@
+timestamp,scene,organism_id,dimension,repeat,paused_frame,mode_A,mode_B,A_x_m,A_y_m,A_z_m,B_x_m,B_y_m,B_z_m,estimated_m,notes
+2026-12-11T07:13:31,19,Yellow gorgonian 11,height,1,0,static,original,-0.603637,0.378011,6.959004,-0.164908,-0.451873,6.808594,0.950691,
+2026-12-11T07:14:18,19,Yellow gorgonian 11,length,1,0,static,original,-0.337110,-0.517723,6.862748,0.120369,-0.262731,6.902344,0.525238,
+2026-12-11T07:14:44,19,Yellow gorgonian 11,width,1,0,original,original,-0.033947,-0.451416,7.007813,-0.059503,-0.432929,6.824219,0.186284,
+2026-12-11T07:15:39,19,Yellow gorgonian 12,width,1,0,original,static,-0.950848,-1.029376,7.324219,-1.015467,-1.012767,7.119040,0.215754,
+2026-12-11T07:16:31,19,Yellow gorgonian 12,length,1,0,static,static,-1.641982,-0.706658,7.524656,-0.420131,-0.738511,7.015959,1.323898,
+2026-12-11T07:17:05,19,Yellow gorgonian 12,height,1,0,original,static,-1.045082,0.154414,7.191406,-0.973213,-1.053072,7.163556,1.209943,
+2026-12-11T07:17:44,19,Yellow gorgonian 12,distance,1,0,original,original,-1.005856,0.118801,7.160156,-0.521894,0.377468,6.906250,0.604645,yellow gorgonian 12 to 11
+2026-12-11T07:18:09,19,Yellow gorgonian 12,distance,2,0,static,original,-0.071057,0.367602,7.153940,-0.977041,0.132633,7.152344,0.935959,grey gorgonian
+2026-12-11T07:18:53,19,Yellow gorgonian 11,distance,1,0,static,static,-0.335385,0.487709,7.129807,-0.247475,0.492438,7.233219,0.135811,grey gorgonian

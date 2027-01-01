@@ -1,0 +1,8 @@
+timestamp,scene,organism_id,dimension,repeat,paused_frame,mode_A,mode_B,A_x_m,A_y_m,A_z_m,B_x_m,B_y_m,B_z_m,estimated_m,notes
+2026-12-11T06:44:20,12-17,Yellow gorgonian 7,height,1,0,static,static,1.450802,-0.173079,9.347727,1.162845,-3.474558,8.630796,3.390675,
+2026-12-11T06:44:56,12-17,Yellow gorgonian 7,length,1,0,static,static,0.406867,-1.475848,9.421325,2.897738,-1.789965,9.284407,2.514330,
+2026-12-11T06:47:30,12-17,Yellow gorgonian 7,width,1,0,original,static,1.104358,-3.560123,8.734375,1.181653,-3.393244,8.546034,0.263240,
+2026-12-11T06:48:22,12-17,Yellow gorgonian 7,distance,1,0,static,original,2.046506,-0.505931,8.972489,1.784640,-0.577091,9.148437,0.323412,from yellow gorgonian to grey gorgonian
+2026-12-11T06:48:54,12-17,Yellow gorgonian 7,distance,2,0,static,static,1.246891,-1.717566,8.789309,-5.793669,-1.996431,13.479633,8.464420,from yellow gorgonian to grey gorgonian 1
+2026-12-11T06:49:20,12-17,Yellow gorgonian 7,distance,3,0,static,static,-1.483704,-3.877760,14.852561,1.191951,-3.144124,8.546197,6.889672,from yellow gorgonian to grey gorgonian 2
+2026-12-11T06:51:33,12-17,Yellow gorgonian 7,distance,4,0,static,static,1.217290,-2.374431,8.747751,-5.278184,-0.851148,12.577579,7.692799,from yellow gorgonian to pink object

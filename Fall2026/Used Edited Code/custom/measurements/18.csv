@@ -1,0 +1,17 @@
+timestamp,scene,organism_id,dimension,repeat,paused_frame,mode_A,mode_B,A_x_m,A_y_m,A_z_m,B_x_m,B_y_m,B_z_m,estimated_m,notes
+2026-12-11T06:55:50,18,Yellow gorgonian 8,height,1,0,static,static,-0.281610,-1.644670,7.034360,-0.203944,-0.691417,7.137186,0.961923
+2026-12-11T06:57:11,18,Yellow gorgonian 8,length,1,0,original,static,0.322681,-1.069313,7.164062,-0.846656,-1.046052,7.094876,1.171613,
+2026-12-11T06:58:36,18,Yellow gorgonian 8,width,1,0,static,original,-0.344460,-1.677703,7.065114,-0.326376,-1.730491,7.246094,0.189387,
+2026-12-11T06:59:43,18,Yellow gorgonian 9,length,1,0,static,static,1.922977,-2.410265,8.380364,2.031013,-2.429560,8.481554,0.149276,
+2026-12-11T07:00:45,18,Yellow gorgonian 9,height,1,0,static,static,1.932349,-2.121557,8.258301,1.962182,-2.422368,8.382377,0.326760,
+2026-12-11T07:03:22,18,Yellow gorgonian 9,width,1,0,static,static,1.940050,-2.353638,8.328598,1.970657,-2.436911,8.453814,0.153460,
+2026-12-11T07:04:10,18,Yellow gorgonian 9,distance,1,0,static,static,1.951845,-2.106339,8.668349,2.417197,-1.937448,7.829306,0.974202,grey gorgonian
+2026-12-11T07:05:09,18,Yellow gorgonian 9,distance,2,0,original,original,1.948393,-2.053417,8.429688,0.255318,-0.436476,6.527344,3.016606,grey gorgonian 2
+2026-12-11T07:05:51,18,Yellow gorgonian 9,distance,3,0,static,static,-1.398784,-1.366242,7.215148,2.080499,-2.120337,8.460857,3.771719,Basket Star
+2026-12-11T07:06:24,18,Yellow gorgonian 9,distance,4,0,static,static,-3.111102,-1.008657,7.709221,1.923392,-2.153215,8.548978,5.230807,grey gorgonian 3
+2026-12-11T07:06:46,18,Yellow gorgonian 8,distance,1,0,static,static,-0.290774,-1.085975,7.191682,-3.053466,-1.010355,7.749362,2.819431,grey gorgonian 3
+2026-12-11T07:07:09,18,Yellow gorgonian 8,distance,2,0,original,static,-0.523886,-0.996893,7.015625,-1.435314,-1.142452,7.102948,0.927099,basket star
+2026-12-11T07:08:21,18,Yellow gorgonian 8,distance,3,0,static,static,0.116832,-0.705080,7.097088,0.227249,-0.555264,6.704391,0.434566,grey gorgonian 2
+2026-12-11T07:08:50,18,Yellow gorgonian 8,distance,4,0,static,static,-0.294107,-1.213429,7.123516,2.476728,-1.914300,7.844717,2.947690,grey gorgonian 2
+2026-12-11T07:09:43,18,Yellow gorgonian 8,distance,5,0,static,static,-0.306082,-1.129220,7.034370,1.955735,-2.282433,8.416137,2.890501,to yellow gorgonian 9
+2026-12-11T07:10:17,18,Yellow gorgonian 8,distance,6,0,static,static,-2.076747,-4.647555,10.434322,-0.336947,-1.464594,7.125654,4.909728,to an unmeasured yellow gorgonian (logged as 10 before renumbering)

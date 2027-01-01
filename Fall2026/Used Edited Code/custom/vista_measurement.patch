@@ -1,0 +1,169 @@
+--- a/cam_ui/python_server/main.py
++++ b/cam_ui/python_server/main.py
+@@ -82,6 +82,7 @@
+ from utils.point_cloud.filter import contract_mask, get_depths_outliers
+ 
+ import edits as edits_mod  # Sibling module — sys.path[0] is this script's directory
++from custom.vista_measurement import measurement
+ 
+ 
+ app = FastAPI()
+@@ -188,7 +189,7 @@
+     `indices` selects frames to aggregate; per-frame spatial subsampling uses STATIC_BG_SPATIAL_FRAC.
+     Returns (points, colors) as float32/uint8 arrays, or (None, None) if no valid static pixels.
+     """
+-    all_points, all_colors = [], []
++    all_points, all_colors, all_valid = [], [], []
+     for i in indices:
+         pixel_indices = np.where(static_mask[i].ravel())[0]
+         if len(pixel_indices) == 0:
+@@ -203,10 +204,12 @@
+         pts, clrs = depth_to_pointcloud(sparse_depth, images[i], intrinsics[i], cam_c2w[i])
+         all_points.append(pts[mask_2d])
+         all_colors.append(clrs[mask_2d])
++        z = sparse_depth.ravel()[mask_2d]
++        all_valid.append(np.isfinite(z) & (z > 0) & (z != SKY_DEPTH))
+ 
+     if not all_points:
+-        return None, None
+-    return np.concatenate(all_points).astype(np.float32), np.concatenate(all_colors).astype(np.uint8)
++        return None, None, None
++    return np.concatenate(all_points).astype(np.float32), np.concatenate(all_colors).astype(np.uint8), np.concatenate(all_valid)
+ 
+ 
+ def load_and_process_folder(folder_path: str):
+@@ -278,6 +281,7 @@
+     # Static background: compute src base; cache DSE frames for on-demand augmentation
+     src_static_points = None
+     src_static_colors = None
++    src_static_valid = None
+     dse_static_cache = None
+     if dynamic_mask_raw is not None:
+         print("Processing masks for static background...")
+@@ -293,7 +297,7 @@
+ 
+         # Src static base (stride-4, computed once)
+         src_indices = list(range(src_start, src_end, STATIC_BG_FRAME_STEP))
+-        src_static_points, src_static_colors = _aggregate_static_points(
++        src_static_points, src_static_colors, src_static_valid = _aggregate_static_points(
+             depths_for_bg, images, intrinsics, cam_c2w, static_mask_bg, src_indices,
+         )
+         if src_static_points is not None:
+@@ -343,6 +347,7 @@
+         "image_width": IMAGE_WIDTH,
+         "src_static_points": src_static_points,
+         "src_static_colors": src_static_colors,
++        "src_static_valid": src_static_valid,
+         "dse_static_cache": dse_static_cache,
+         "has_dse": has_dse,
+         "num_dse_frames": num_dse_frames,
+@@ -821,6 +826,7 @@
+ # Scene Visualization
+ # ============================================================================
+ 
++@measurement.guarded
+ def update_scene(frame_idx: int, update_trajectory_line: bool = False):
+     """
+     Update the Viser scene for the given frame.
+@@ -843,6 +849,13 @@
+         colors=scene_data["colors"][frame_idx],
+         point_size=point_size,
+     )
++
++    source = None
++    if (scene_data["point_clouds_original"] is not None and
++            scene_data["point_clouds"][frame_idx] is scene_data["point_clouds_original"][frame_idx]):
++        cam = scene_data["cameras"][frame_idx]
++        source = (cam["position"], tf.SO3(cam["wxyz"]).as_matrix()[:, 2])
++    measurement.set_cloud("frame", scene_data["point_clouds"][frame_idx], source=source)
+ 
+     # Get output trajectory (uses cache, very fast)
+     output_traj = compute_output_trajectory()
+@@ -918,31 +931,34 @@
+     """
+     src_pts = scene_data.get("src_static_points")
+     src_clrs = scene_data.get("src_static_colors")
++    src_valid = scene_data.get("src_static_valid")
+     if src_pts is None:
+-        return None, None
++        return None, None, None
+ 
+     cache = scene_data.get("dse_static_cache")
+     if cache is None:
+-        return src_pts, src_clrs
++        return src_pts, src_clrs, src_valid
+ 
+     interval = max(1, int(scene_data.get("dse_frame_interval", 1)))
+     dse_indices = list(range(cache["dse_start"], cache["dse_end"], interval))
+-    dse_pts, dse_clrs = _aggregate_static_points(
++    dse_pts, dse_clrs, dse_valid = _aggregate_static_points(
+         cache["depths_for_bg"], cache["images"], cache["intrinsics"],
+         cache["cam_c2w"], cache["static_mask"], dse_indices,
+     )
+     if dse_pts is None:
+-        return src_pts, src_clrs
++        return src_pts, src_clrs, src_valid
+     return (
+         np.concatenate([src_pts, dse_pts]).astype(np.float32),
+         np.concatenate([src_clrs, dse_clrs]).astype(np.uint8),
++        np.concatenate([src_valid, dse_valid]),
+     )
+ 
+ 
++@measurement.guarded
+ def show_static_bg():
+     """Show the persistent static background overlay (src + optional DSE)."""
+     global _static_bg_handle
+-    points, colors = _build_static_bg_points()
++    points, colors, valid = _build_static_bg_points()
+     if points is None:
+         return
+     _static_bg_handle = server.scene.add_point_cloud(
+@@ -952,13 +968,16 @@
+         point_size=point_size,
+     )
+     _static_bg_handle.visible = True
+-
+-
++    measurement.set_cloud("static", points, valid)
++
++
++@measurement.guarded
+ def hide_static_bg():
+     """Hide the persistent static background point cloud overlay."""
+     global _static_bg_handle
+     if _static_bg_handle is not None:
+         _static_bg_handle.visible = False
++    measurement.set_cloud("static")
+ 
+ 
+ def rebuild_static_bg_if_visible():
+@@ -1467,6 +1486,7 @@
+ 
+     # Start new playback thread
+     playback_stop_event.clear()
++    measurement.clear()
+     playback_thread = threading.Thread(target=_playback_worker, args=(fps,), daemon=True)
+     playback_thread.start()
+ 
+@@ -1853,6 +1873,8 @@
+     _source_cameras_path_handle = None
+     _dse_cameras_frustum_handles = []
+     _dse_cameras_path_handle = None
++
++    measurement.reset()
+ 
+     # Clear the entire Viser scene
+     server.scene.reset()
+@@ -2063,6 +2085,11 @@
+         client.camera.position = cam["position"]
+         client.camera.fov = np.radians(cam["fov_vertical"])
+ 
++    measurement.install(server, lambda: scene_data,
++                        lambda: playback_stop_event.is_set() and
++                        (playback_thread is None or not playback_thread.is_alive()),
++                        lambda: point_size)
++
+     # Start FastAPI in background
+     fastapi_thread = threading.Thread(target=run_fastapi, args=(args.fastapi_port,), daemon=True)
+     fastapi_thread.start()
