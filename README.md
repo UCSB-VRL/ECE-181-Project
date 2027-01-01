@@ -63,9 +63,9 @@ The code in `Fall2026/` is not a standalone program. It needs an installed copy 
 
 - **Professor B. S. Manjunath:** thank you for the opportunity to work on this project.
 - **Mentorship on this project:**
-  - Charvi Mendiratta (M.S. student), who also provided the gorgonian annotations,
+  - Charvi Mendiratta (PHD student), who also provided the gorgonian annotations,
   - Chandrakanth Gudavalli (Research Engineer),
-  - Pushpita Joardar (Ph.D. student).
+  - Pushpita Joardar (PHD student).
 - **Timothy Lou:** for initial guidance on using the mllab resources.
 - **The Vista4D team at Eyeline Labs:** for the [Vista4D](https://github.com/Eyeline-Labs/Vista4D) code that this project builds on.
 - **The Pi3 authors:** for [π³ and Pi3X](https://github.com/yyfz/Pi3).
